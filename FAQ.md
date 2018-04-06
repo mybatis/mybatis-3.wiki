@@ -32,6 +32,17 @@ List<Name> names = mapper.selectLike(wildcardName);
   select * from foo where bar like #{value}
 </select>
 ```
+Alternatively, you can append '%' in XML mapper using `<bind />` tag.
+```java
+String name = "Smi";
+List<Name> names = mapper.selectLike(name);
+```
+```xml
+<select id="selectLike">
+  <bind name="wildcardName" value="'%' + _parameter + '%'" />
+  select * from foo where bar like #{wildcardName}
+</select>
+```
 Another method is to concatenate the wildcards in your SQL. This method is less safe than the method above because of possible SQL injection.  
 For example:
 ```java
