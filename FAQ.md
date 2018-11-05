@@ -118,3 +118,33 @@ Now you can use them in your xml like follows:
   and hashedPassword = #{hashedPassword}
 </select>
 ```
+
+## How do I map a list of simple type objects (String, Integer, etc.) to a Bean or Map ?
+
+To map the following results
+
+id | str
+--- | ---
+1 | A
+1 | B
+
+to the following java object,
+
+```java
+public class SomeBean {
+  private Integer id;
+  private List<String> strings;
+  // getters and setters
+}
+```
+
+the result map should look as follows.
+
+```xml
+<resultMap id="" type="SomeBean">
+  <id column="id" property="id" />
+  <collection property="strings" ofType="string" javaType="list">
+    <result column="str" />
+  </collection>
+</resultMap>
+```
