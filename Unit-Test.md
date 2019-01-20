@@ -11,43 +11,34 @@ MyBatis provides a sample base test that serves as a basis for your test. The fi
 [src/test/java/org/apache/ibatis/submitted/basetest](https://github.com/mybatis/mybatis-3/tree/master/src/test/java/org/apache/ibatis/submitted/basetest)  
 This test is quite simple, it is composed by the following files:
 
-- A JUnit test program called BaseTest
-- A POJO called User
-- A Mapper interface called Mapper
-- A mybatis-config file called mybatis-config.xml
-- A mapper XML file called Mapper.xml
-- A database script called CreateDB.sql
+- A JUnit test program called `BaseTest`
+- A POJO called `User`
+- A Mapper interface called `Mapper`
+- A mybatis-config file called `mybatis-config.xml`
+- A mapper XML file called `Mapper.xml`
+- A database script called `CreateDB.sql`
 
 This is how it works.
 
-BaseTest.setUp() method builds an SqlSessionFactory that uses an in-memory HSQLDB database:
+`BaseTest.setUp()` method builds an `SqlSessionFactory` that uses an in-memory HSQLDB database:
 ```java
-Reader reader = Resources.getResourceAsReader("org/apache/ibatis/submitted/basetest/mybatis-config.xml");
-sqlSessionFactory = new SqlSessionFactoryBuilder().build(reader);
-reader.close();
+try (Reader reader = Resources.getResourceAsReader("org/apache/ibatis/submitted/basetest/mybatis-config.xml")) {
+  sqlSessionFactory = new SqlSessionFactoryBuilder().build(reader);
+}
 ```
-Then it populates the database with the content of CreateDB.sql file:
+Then it populates the database with the content of `CreateDB.sql` file:
 ```java
-SqlSession session = sqlSessionFactory.openSession();
-Connection conn = session.getConnection();
-reader = Resources.getResourceAsReader("org/apache/ibatis/submitted/basetest/CreateDB.sql");
-ScriptRunner runner = new ScriptRunner(conn);
-runner.setErrorLogWriter(null);
-runner.runScript(reader);
-reader.close();
-session.close();
+BaseDataTest.runScript(sqlSessionFactory.getConfiguration().getEnvironment().getDataSource(),
+        "org/apache/ibatis/submitted/basetest/CreateDB.sql");
 ```
-BaseTest.shouldGetAUser() gets a mapper and uses it to retrieve a User. Then it calls JUnit's method assertEquals to check that the returned data is what was expected:
+`BaseTest.shouldGetAUser()` gets a mapper and uses it to retrieve a User. Then it calls JUnit's method `assertEquals` to check that the returned data is what was expected:
 ```java
 @Test
-public void shouldGetAUser() {
-  SqlSession sqlSession = sqlSessionFactory.openSession();
-  try {
+void shouldGetAUser() {
+  try (SqlSession sqlSession = sqlSessionFactory.openSession()) {
     Mapper mapper = sqlSession.getMapper(Mapper.class);
     User user = mapper.getUser(1);
-    Assert.assertEquals("User1", user.getName());
-  } finally {
-    sqlSession.close();
+    Assertions.assertEquals("User1", user.getName());
   }
 }
 ```
@@ -56,9 +47,9 @@ public void shouldGetAUser() {
 
 Taking base test as a basis these are the modifications you should do to build your own test:
 
-- Change package name from org.apache.ibatis.submitted.basetest to org.apache.ibatis.submitted.xxx where xxx is your test name
-- Note that you should also change String literals that hold the package in BaseTest#setUp (twice), in mybatis-config and in Mapper.xml.
-- Change database name both in BaseTest and mybatis-config.xml from jdbc:hsqldb:mem:basetest to jdbc:hsqldb:mem:xxx where xxx is your test name.
+- Change package name from `org.apache.ibatis.submitted.basetest` to `org.apache.ibatis.submitted.xxx` where `xxx` is your test name
+- Note that you should also change String literals that hold the package in `BaseTest#setUp` (twice), in mybatis-config and in `Mapper.xml`.
+- Change database name both in `BaseTest` and `mybatis-config.xml` from `jdbc:hsqldb:mem:basetest` to `jdbc:hsqldb:mem:xxx` where `xxx` is your test name.
 - Run the test. It should finish OK.
 - Add your own code.
 - Once you are done, commit and push your changes (including the tests) to your fork and send us a pull request.
