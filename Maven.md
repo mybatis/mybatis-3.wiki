@@ -3,7 +3,7 @@ MyBatis is published on Maven Central repository, so all you have to do is to ad
 <dependency>
   <groupId>org.mybatis</groupId>
   <artifactId>mybatis</artifactId>
-  <version>3.5.0</version>
+  <version>3.5.1</version>
 </dependency>
 ```
 
@@ -18,4 +18,4 @@ Please add the following to your project's pom.xml or to a profile defined in yo
   <url>https://oss.sonatype.org/content/repositories/snapshots</url>
 </repository>
 ```
-If the next milestone version is ```3.5.1```, the snapshot version would be ```3.5.1-SNAPSHOT```.
+If the next milestone version is ```3.5.2```, the snapshot version would be ```3.5.2-SNAPSHOT```.
