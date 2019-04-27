@@ -1,3 +1,5 @@
+## Latest release
+
 MyBatis is published on Maven Central repository, so all you have to do is to add the following dependency to your pom.xml.
 ```xml
 <dependency>
