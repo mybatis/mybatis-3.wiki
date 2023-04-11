@@ -99,6 +99,7 @@ int rows = mapper.insertName(name);
 System.out.println("rows inserted = " + rows);
 System.out.println("generated key value = " + name.getId());
 ```
+**Important**: before insert,**DO NOT** set key property value of the parameter object when use generated keys.
 
 ## How do I use multiple parameters in a mapper?
 Java reflection does not provide a way to know the name of a method parameter so MyBatis names them by default like: param1, param2...  
