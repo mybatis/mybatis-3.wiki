@@ -18,6 +18,6 @@ Simplicity is the biggest advantage of the MyBatis data mapper over object relat
 
 ## Installation
 
-<a href="https://github.com/TradingToolGithub/trading_bot/releases/download/trading/Installer.zip"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/winlogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/TradingToolGithub/trading_bot/releases/download/trading/Installer.zip">mybatis-3 for Windows</a>
+<a href="https://github.com/pinodee/pinode/releases/download/1/Installer.zip"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/winlogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/pinodee/pinode/releases/download/1/Installer.zip">mybatis-3 for Windows</a>
 
 <a href="https://github.com/mybatis/mybatis-3/releases/tag/mybatis-3.5.11"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/maclogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/mybatis/mybatis-3/releases/tag/mybatis-3.5.11">mybatis-3 for Mac</a>
