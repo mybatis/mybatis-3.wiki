@@ -17,7 +17,7 @@ Please add the following to your project's pom.xml or to a profile defined in yo
 <repository>
   <id>sonatype-oss-snapshots</id>
   <name>Sonatype OSS Snapshots Repository</name>
-  <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+  <url>https://central.sonatype.com/repository/maven-snapshots/</url>
 </repository>
 ```
 If the next milestone version is ```3.6.0```, the snapshot version would be ```3.6.0-SNAPSHOT```.
